@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Debate Partner</title>
+  <meta name="description"
+    content="An elite AI debate partner for any topic. Train your arguments against rigorous opposition." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/print.css" media="print" />
+</head>
+
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+  <div class="bg-glow bg-glow--3"></div>
+
+  <!-- ═══ SETTINGS MODAL ═══ -->
+  <div id="settingsModal" class="modal-overlay hidden">
+    <div class="modal glass-panel">
+      <div class="modal__header">
+        <h2>⚙️ Groq API Configuration</h2>
+        <button id="closeSettingsBtn" class="btn-icon" aria-label="Close settings">✕</button>
+      </div>
+      <div class="modal__body">
+        <label class="form-label" for="modelSelect">Model</label>
+        <select id="modelSelect" class="form-input">
+          <option value="llama-3.3-70b-versatile">Llama 3.3 70B (Fast &amp; High Quality)</option>
+          <option value="llama3-70b-8192">Llama 3 70B</option>
+          <option value="gemma2-9b-it">Gemma 2 9B (Google)</option>
+        </select>
+
+        <label class="form-label" for="customModelInput">Or enter custom model name</label>
+        <input id="customModelInput" type="text" class="form-input"
+          placeholder="e.g. llama-3.3-70b-versatile, mixtral-8x7b-32768..." />
+      </div>
+      <div class="modal__footer">
+        <button id="saveSettingsBtn" class="btn btn--primary">Save &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN APP ═══ -->
+  <div class="app">
+    <!-- History Sidebar -->
+    <aside id="historySidebar" class="sidebar">
+      <div class="sidebar__header">
+        <h2 class="sidebar__title">📜 Debate History</h2>
+        <button id="closeSidebarBtn" class="btn-icon" aria-label="Close sidebar">✕</button>
+      </div>
+      <div id="historyList" class="sidebar__list">
+        <div class="sidebar__empty" id="historyEmpty">
+          <span>No past sessions yet.</span>
+        </div>
+      </div>
+      <div class="sidebar__footer">
+        <button id="clearHistoryBtn" class="btn btn--danger btn--sm">🗑️ Clear All</button>
+      </div>
+    </aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Header -->
+    <header class="app-header glass-panel">
+      <div class="app-header__left">
+        <button id="openSidebarBtn" class="btn-icon sidebar-toggle" aria-label="Open history">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <div class="logo">
+          <span class="logo__icon">⚛</span>
+          <div>
+            <h1 class="logo__title">AI Debate Partner</h1>
+            <p class="logo__subtitle">Master Any Topic • Argumentation Training</p>
+          </div>
+        </div>
+      </div>
+      <div class="app-header__right">
+        <div id="connectionStatus" class="status-badge status-badge--disconnected" style="display:none !important;">
+          <span class="status-badge__dot"></span>
+          <span class="status-badge__text">No API Key</span>
+        </div>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle theme" title="Toggle light/dark theme"
+          style="display:none !important;">
+          <svg id="themeIconSun" class="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg id="themeIconMoon" class="theme-icon hidden" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <button id="openSettingsBtn" class="btn btn--ghost" aria-label="Open settings"
+          style="display:none !important;">⚙️ Settings</button>
+        <button id="newSessionBtn" class="btn btn--ghost" aria-label="New session">🔄 New</button>
+      </div>
+    </header>
+
+    <!-- Content area -->
+    <main class="app-main">
+      <!-- ═══ ONBOARDING: Mode Selection ═══ -->
+      <div id="onboardingPanel" class="onboarding">
+        <div class="onboarding__intro">
+          <h2 class="onboarding__title">Choose Your Debate Mode</h2>
+          <p class="onboarding__desc">Select how you want me to challenge your position.</p>
+        </div>
+        <div class="mode-grid">
+          <button class="mode-card glass-panel" data-mode="A">
+            <span class="mode-card__icon">⚔️</span>
+            <h3 class="mode-card__title">Full Opposition</h3>
+            <p class="mode-card__desc">I argue against everything you say with maximum rigor.</p>
+            <span class="mode-card__tag">HARDCORE</span>
+          </button>
+          <button class="mode-card glass-panel" data-mode="B">
+            <span class="mode-card__icon">😈</span>
+            <h3 class="mode-card__title">Devil's Advocate</h3>
+            <p class="mode-card__desc">I give you the 3 strongest counterarguments to your position.</p>
+            <span class="mode-card__tag">STRATEGIC</span>
+          </button>
+          <button class="mode-card glass-panel" data-mode="C">
+            <span class="mode-card__icon">🔬</span>
+            <h3 class="mode-card__title">Prepare Mode</h3>
+            <p class="mode-card__desc">I give you the 5 hardest questions a Nature reviewer would ask.</p>
+            <span class="mode-card__tag">ACADEMIC</span>
+          </button>
+          <button class="mode-card glass-panel" data-mode="D">
+            <span class="mode-card__icon">🔄</span>
+            <h3 class="mode-card__title">Role Swap</h3>
+            <p class="mode-card__desc">You argue my side, I argue yours. Flip perspectives.</p>
+            <span class="mode-card__tag">CREATIVE</span>
+          </button>
+          <button class="mode-card glass-panel" data-mode="E">
+            <span class="mode-card__icon">🤝</span>
+            <h3 class="mode-card__title">Friendly Advocate</h3>
+            <p class="mode-card__desc">I support your position and help strengthen your arguments.</p>
+            <span class="mode-card__tag">WARM</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ═══ CHAT AREA ═══ -->
+      <div id="chatArea" class="chat-area hidden">
+        <div id="chatMessages" class="chat-messages">
+          <!-- Messages rendered here by JS -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Input bar -->
+    <div id="inputBar" class="input-bar glass-panel hidden">
+      <div class="input-bar__inner">
+        <textarea id="userInput" class="input-bar__textarea" placeholder="State your position or claim..."
+          rows="1"></textarea>
+        <div class="input-bar__actions">
+          <button id="voiceBtn" class="btn-icon voice-btn" aria-label="Voice input" title="Voice input">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="23" />
+              <line x1="8" y1="23" x2="16" y2="23" />
+            </svg>
+            <span class="voice-btn__indicator"></span>
+          </button>
+          <button id="sendBtn" class="btn btn--primary btn--send" aria-label="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+          <button id="exportMdBtn" class="btn btn--ghost btn--sm export-btn hidden" aria-label="Export Markdown"
+            title="Export as Markdown">📄 MD</button>
+          <button id="exportPdfBtn" class="btn btn--ghost btn--sm export-btn hidden" aria-label="Export PDF"
+            title="Export as PDF">🖨️ PDF</button>
+          <button id="endSessionBtn" class="btn btn--danger" aria-label="End debate session">End Session</button>
+        </div>
+      </div>
+      <div id="exchangeCounter" class="exchange-counter">
+        <span>Exchanges: <strong id="exchangeCount">0</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

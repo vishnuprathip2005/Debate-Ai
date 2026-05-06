@@ -1,0 +1,17 @@
+const Groq = require('groq-sdk');
+require('dotenv').config();
+
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+
+(async () => {
+    try {
+        console.log('Testing Groq connection...');
+        const chatCompletion = await groq.chat.completions.create({
+            messages: [{ role: 'user', content: 'Say hello' }],
+            model: 'llama-3.3-70b-versatile',
+        });
+        console.log('Groq response:', chatCompletion.choices[0].message.content);
+    } catch (err) {
+        console.error('Groq test failed:', err.message);
+    }
+})();

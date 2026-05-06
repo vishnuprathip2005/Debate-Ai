@@ -1,0 +1,17 @@
+node_modules/
+.env
+.DS_Store
+*.log
+*.bat
+*.ps1
+node-v20.zip
+node-v20.11.1-win-x64/
+out.txt
+output.txt
+log.txt
+server_log.txt
+diagnose_node.bat
+install.ps1
+run_and_log.bat
+start-app.bat
+test.bat
