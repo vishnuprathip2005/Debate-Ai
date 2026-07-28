@@ -29,9 +29,7 @@ Start the backend Express server:
 npm start
 ```
 
-### 5. Access the App
-Open your web browser and navigate to:
-**[http://localhost:3000](http://localhost:3000)**
+
 
 ---
 
